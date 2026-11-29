@@ -33,15 +33,8 @@ Los modelos 3D se incluyen cifrados y con menos detalle que los originales, solo
 
 Este catálogo es **meramente informativo y de exposición**: muestra los productos y explica su funcionamiento. No es una tienda online ni una oferta de venta vinculante. Los colores, acabados y pegatinas del producto real pueden variar respecto a la vista previa 3D.
 
-## Marcas de terceros
+## Marcas
 
-Nintendo, Game Boy, Game Boy Color, Game Boy Advance, Nintendo DS, Pokémon y el resto de nombres, logotipos y portadas de videojuegos que aparecen en las pegatinas son **marcas registradas de sus respectivos propietarios**. Se citan solo para identificar los juegos.
+Los nombres, logotipos y portadas de videojuegos que aparecen en las pegatinas son **marcas registradas de sus respectivos propietarios**. Se citan solo para identificar los juegos.
 
-Garder3D **no está afiliado, patrocinado ni respaldado** por Nintendo, The Pokémon Company, Game Freak, Capcom ni ninguna otra empresa mencionada. Las pegatinas de juegos no oficiales, fan games y parodias son homenajes y no pertenecen a esas compañías.
-## Contacto
-
-¿Quieres usar algo de este proyecto, colaborar o hacer un pedido? Escríbeme por Instagram: **[@garder3d](https://www.instagram.com/garder3d/)**.
-
----
-
-*Hecho por @garder3d*
+Las pegatinas de juegos no oficiales, fan games y parodias son simples homenajes.
