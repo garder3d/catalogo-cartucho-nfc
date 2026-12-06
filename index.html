@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Llaveros con forma de cartucho de Game Boy Color, Game Boy Advance y Nintendo DS con chip NFC: elige tu pegatina y míralo en 3D. Hecho por @garder3d.">
+<meta name="description" content="Llaveros con forma de cartucho de Game Boy Color, Game Boy Advance y Nintendo DS con chip NFC: elige tu pegatina y míralo en 3D.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cartucho NFC: Reanuda partidas clásicas desde el móvil">
-<meta property="og:description" content="Llaveros con forma de cartucho de Game Boy Color, Game Boy Advance y Nintendo DS con chip NFC: elige tu pegatina y míralo en 3D. Hecho por @garder3d.">
+<meta property="og:description" content="Llaveros con forma de cartucho de Game Boy Color, Game Boy Advance y Nintendo DS con chip NFC: elige tu pegatina y míralo en 3D.">
 <meta property="og:url" content="https://garder3d.github.io/catalogo-cartucho-nfc/">
 <meta property="og:image" content="https://garder3d.github.io/catalogo-cartucho-nfc/og.png">
 <meta name="twitter:image" content="https://garder3d.github.io/catalogo-cartucho-nfc/og.png">
@@ -153,7 +153,15 @@
   .screens{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
   .scr{flex:none;width:62px;height:62px;border-radius:12px;border:3px solid var(--line);background:#fff;padding:3px;scroll-snap-align:start}
   .scr canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+  #listaLogo,#visorLogo{display:none}   /* logo de la barra oculto en este catálogo */
   .scr.on{border-color:var(--g3d)}
+  /* ---------- pegatinas agotadas ---------- */
+  .scr{position:relative;overflow:hidden}
+  .agotada canvas{opacity:.38;filter:grayscale(1)}
+  .scr.agotada::after,.peg.agotada .im::after{content:"Agotada";position:absolute;left:-18px;right:-18px;top:50%;transform:translateY(-50%) rotate(-18deg);background:#d93b3b;color:#fff;font-size:.56rem;font-weight:600;text-align:center;padding:2px 0;letter-spacing:.02em;pointer-events:none}
+  .peg.agotada .im::after{font-size:.72rem;padding:3px 0}
+  .peg.agotada b{color:var(--soft)}
+  .kitnom .ago{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:600;color:#fff;background:#d93b3b;padding:2px 9px;border-radius:99px;vertical-align:2px}
   .opt3d{display:flex;flex-wrap:wrap;gap:8px}
   .opt3d .chip.on{background:var(--g3d);border-color:var(--g3d)}
   .focus{position:absolute;z-index:3;right:12px;bottom:34px;padding:8px 14px;border-radius:99px;background:rgba(255,253,249,.92);box-shadow:0 2px 10px rgba(43,36,51,.12);font-size:.88rem;font-weight:500}
@@ -276,6 +284,7 @@
   @media (prefers-reduced-motion:reduce){.tcart.flota,.tnoti.on,.tfila.pide,.tescena.leyendo .tondas span{animation:none}}
 
 </style>
+<script src="pegatinas.js"></script>
 <script src="assets.js"></script>
 <script type="importmap">
 { "imports": {
@@ -316,7 +325,6 @@
   </div>
   <button class="sorpresa" id="sorpresaHome"><span>🎲</span> Sorpréndeme</button>
   <button class="fs" id="fsBtn">Pantalla completa</button>
-  <div class="foot">hecho por @garder3d</div>
 </section>
 
 <!-- ============ LISTADOS ============ -->
@@ -374,7 +382,6 @@
     <div class="galgrid" id="galGrid"><div class="galcarga">Cargando pegatinas…</div></div>
   </section>
 
-  <div class="foot listfoot"><a href="https://www.instagram.com/garder3d/" target="_blank" rel="noopener" style="color:inherit">hecho por @garder3d</a></div>
 </section>
 
 <!-- ============ DETALLE ============ -->
@@ -411,7 +418,6 @@
     <div id="vDesc2" hidden><div class="vlabel">Descarga oficial del modelo</div><div class="descargas" id="vDescargas"></div></div>
     <a class="shop" id="vShop" target="_blank" rel="noopener" hidden>Ver en la tienda ›</a>
     <button class="share" id="vShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4M12 2v13"/></svg>Compartir</button>
-    <div class="credit"><a href="https://www.instagram.com/garder3d/" target="_blank" rel="noopener">hecho por @garder3d</a></div>
   </div></div>
 </section>
 
@@ -432,7 +438,7 @@ const SECCIONES = {
       bases:[ {modelo:'nfc-gbc', nombre:'Game Boy Color'} ], grupos:["gbc-poke", "gbc-otros"] },
     { id:'game-boy-advance', nombre:'Cartucho Game Boy Advance', tipo:'kit', nPant:12, datos:'cartuchos-datos.js', etiquetaB:'Cartucho', etiquetaP:'Pegatinas', claves:'llavero cartucho nfc pokemon pegatina nfc-gba', desc:"Llavero con forma de cartucho de Game Boy Advance y un chip NFC grabable dentro: acércalo al móvil y retoma tu partida. Elige la pegatina: con Esmeralda, Rubí, Zafiro, Rojo Fuego y Verde Hoja el cartucho cambia de color, como los originales.",
       bases:[ {modelo:'nfc-gba', nombre:'Game Boy Advance'} ], grupos:["gba-poke", "gba-otros"] },
-    { id:'nintendo-ds', nombre:'Cartucho Nintendo DS', tipo:'kit', nPant:34, datos:'cartuchos-datos.js', etiquetaB:'Cartucho', etiquetaP:'Pegatinas', claves:'llavero cartucho nfc pokemon pegatina nfc-nds', desc:"Llavero con forma de cartucho de Nintendo DS y un chip NFC grabable dentro: acércalo al móvil y retoma tu partida. Elige la pegatina. Incluye un guiño a los veteranos: la R4 en negro y la DSTT en blanco, como los originales.",
+    { id:'nintendo-ds', nombre:'Cartucho Nintendo DS', tipo:'kit', nPant:32, datos:'cartuchos-datos.js', etiquetaB:'Cartucho', etiquetaP:'Pegatinas', claves:'llavero cartucho nfc pokemon pegatina nfc-nds', desc:"Llavero con forma de cartucho de Nintendo DS y un chip NFC grabable dentro: acércalo al móvil y retoma tu partida. Elige la pegatina.",
       bases:[ {modelo:'nfc-nds', nombre:'Nintendo DS'} ], grupos:["nds-poke", "nds-otros"] },
   ]},
 };
@@ -441,7 +447,20 @@ const SECCIONES = {
 
 const $ = id => document.getElementById(id);
 /* nombre de cada pegatina (y otras formas de buscarla) */
-const PEGATINAS = {"ngbc_p00": ["Pokémon Amarillo", "yellow pikachu"], "ngbc_p01": ["Pokémon Azul", "blue blastoise"], "ngbc_p02": ["Pokémon Rojo", "red charizard"], "ngbc_p03": ["Pokémon Verde", "green venusaur"], "ngbc_p04": ["Pokémon Lost Silver", "plata maldito creepypasta corrupt"], "ngbc_p05": ["Pokémon Cristal", "crystal suicune"], "ngbc_p06": ["Pokémon Oro", "gold ho-oh"], "ngbc_p07": ["Pokémon Plata", "silver lugia"], "ngbc_p08": ["Pokémon Picross", ""], "ngbc_p09": ["Pokémon Puzzle Challenge", "tetris attack"], "ngbc_200": ["Sans Battle Simulator DX", "undertale"], "ngbc_201": ["The Legend of Zelda: Oracle of Ages y Seasons", ""], "ngbc_202": ["Pokémon Trading Card Game", "tcg cartas juego de cartas"], "ngbc00": ["Pokémon Jade", "gotta catch em all"], "ngbc01": ["Kirby's Dream Land", ""], "ngbc02": ["Pokémon Diamond", "diamante gotta catch em all"], "ngbc03": ["Mega Man II", "megaman capcom"], "ngbc04": ["Super Mario Land", ""], "ngbc05": ["The Legend of Zelda: Link's Awakening DX", "links"], "ngbc06": ["The Legend of Zelda: Oracle of Ages", ""], "ngbc07": ["Dr. Mario", "doctor"], "ngbc08": ["The Legend of Zelda: Oracle of Seasons", ""], "ngbc09": ["Street Voter II", "street fighter elecciones politica parodia"], "ngbc10": ["Tetris", ""], "ngbc11": ["Super Mario Land 2: 6 Golden Coins", "seis monedas de oro"], "ngbc12": ["La Lellenda de la Cerda: Edición Charnega", "zelda parodia cerdo"], "ngbc13": ["Wario Land: Super Mario Land 3", ""], "ngbc14": ["Metroid II: Return of Samus DX", ""], "ngbc15": ["Dragon Warrior I & II", "dragon quest"], "ngbc16": ["Pokémon Pinball", ""], "ngbc17": ["Dragon Warrior III", "dragon quest"], "ngbc18": ["Adulting!", "peanut butter budget edition"], "ngba00": ["Pokémon Esmeralda", "emerald"], "ngba01": ["Pokémon Rojo Fuego", "firered fire red"], "ngba02": ["Pokémon Verde Hoja", "leafgreen leaf green"], "ngba03": ["Pokémon Rubí", "ruby"], "ngba04": ["Pokémon Zafiro", "sapphire"], "ngba05": ["Pokémon Clover", "fangame"], "ngba06": ["Pokémon Edición Team Rocket", "firered rocket edition rojo fuego"], "ngba07": ["Pokémon Pinball Rubí y Zafiro", "ruby sapphire"], "ngba08": ["Pokémon Mundo Misterioso: Equipo de Rescate Rojo", "mystery dungeon red rescue team"], "ngba09": ["Mario Kart: Super Circuit", ""], "ngba10": ["Super Mario World: Super Mario Advance 2", ""], "ngba11": ["Super Mario Bros. 3: Super Mario Advance 4", ""], "nds_p00": ["Pokémon Blanco", "white"], "nds_p01": ["Pokémon Plata SoulSilver", "soul silver"], "nds_p02": ["Pokémon Blanco 2", "white 2"], "nds_p03": ["Pokémon Mundo Misterioso: Equipo de Rescate Azul", "mystery dungeon blue rescue team"], "nds_p04": ["Pokémon Diamante", "diamond"], "nds_p05": ["Pokémon Mundo Misterioso: Exploradores de la Oscuridad", "mystery dungeon explorers of darkness"], "nds_p06": ["Pokémon Oro HeartGold", "heart gold"], "nds_p07": ["Pokémon Mundo Misterioso: Exploradores del Cielo", "mystery dungeon explorers of sky"], "nds_p08": ["Pokémon Negro", "black"], "nds_p09": ["Pokémon Mundo Misterioso: Exploradores del Tiempo", "mystery dungeon explorers of time"], "nds_p10": ["Pokémon Negro 2", "black 2"], "nds_p11": ["Pokémon Ranger", ""], "nds_p12": ["Pokémon Perla", "pearl"], "nds_p13": ["Pokémon Dash", ""], "nds_p14": ["Pokémon Platino", "platinum"], "nds_p15": ["Pokémon Link!", "trozus"], "nds00": ["Phoenix Wright: Ace Attorney", "capcom"], "nds01": ["Metal Slug 7", "snk"], "nds02": ["Animal Crossing: Wild World", ""], "nds03": ["New Super Mario Bros.", ""], "nds04": ["Harvest Moon DS", ""], "nds05": ["Plants vs. Zombies", "plantas contra zombis"], "nds06": ["Kirby Super Star Ultra", ""], "nds07": ["Tetris DS", ""], "nds08": ["Kirby: ¡Roedores al ataque!", "squeak squad"], "nds09": ["The Legend of Zelda: Spirit Tracks", ""], "nds10": ["El profesor Layton y la caja de Pandora", ""], "nds11": ["Nintendogs: Teckel y sus amigos", "dachshund friends perro"], "nds12": ["Super Mario 64 DS", ""], "nds13": ["Phoenix Wright: Ace Attorney – Trials and Tribulations", "capcom"], "nds14": ["Mario Kart DS", ""], "nds15": ["Phoenix Wright: Ace Attorney – Justice for All", "capcom"], "nds16": ["R4 Revolution for DS", "r4 sdhc r4i pirata flashcard tarjeta todos los juegos"], "nds17": ["DSTT (TTDS)", "ttds dstt pirata flashcard tarjeta todos los juegos"]};
+const OCULTAS = new Set(window.OCULTAS || []);
+/* pegatinas agotadas: se leen de agotadas.json (lo edita admin.html) */
+let AGOTADAS = new Set();
+function marcaAgotadas(){
+  document.querySelectorAll('.scr[data-pid]').forEach(e => { const a = AGOTADAS.has(e.dataset.pid); e.classList.toggle('agotada', a);
+    e.setAttribute('aria-label', nomPeg(e.dataset.pid) + (a ? ' (agotada)' : '')); });
+}
+fetch('agotadas.json?v=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !Array.isArray(d.agotadas)) return;
+  AGOTADAS = new Set(d.agotadas);
+  if (typeof pintaGaleria === 'function') pintaGaleria();
+  if (typeof kitEstado !== 'undefined' && kitEstado && $('kitNombre')) etiquetaPantalla(); else marcaAgotadas();
+}).catch(() => {});
+const PEGATINAS = Object.fromEntries(Object.entries(window.PEGATINAS || {}).filter(([pid]) => !OCULTAS.has(pid)));
 const consolaDe = pid => /^ngbc/.test(pid) ? 'game-boy-color' : /^ngba/.test(pid) ? 'game-boy-advance' : 'nintendo-ds';
 const nomPeg = pid => (PEGATINAS[pid] || [''])[0];
 const views = { home:$('home'), lista:$('lista'), visor:$('visor') };
@@ -511,7 +530,8 @@ async function sorprende(){   // ruleta de pegatinas: sortea cartucho y pegatina
   } catch(e) { r.classList.remove('on'); setTimeout(() => r.hidden = true, 250); toast('No se pudo cargar'); return; }
   const NG = window.NG, al = a => a[Math.floor(Math.random() * a.length)];
   const pool = items.flatMap(it => it.grupos.flatMap(g => NG.grupos[g].ids.map(pid => ({ it, g, pid }))));
-  const it = al(items), final = al(pool.filter(x => x.it === it));   // cada cartucho igual de probable
+  const libres = pool.filter(x => !AGOTADAS.has(x.pid)), base = libres.length ? libres : pool;
+  const it = al([...new Set(base.map(x => x.it))]), final = al(base.filter(x => x.it === it));   // cada cartucho igual de probable
   const total = 16, seq = [];
   for (let i = 0; i < total; i++) seq.push(al(pool));
   seq.push(final);
@@ -755,7 +775,9 @@ function resize(){
   renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
 }
 function loadScript(src){
-  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); })
+    .then(() => { if (src === 'cartuchos-datos.js' && window.NG && window.NG.grupos)
+      for (const g of Object.values(window.NG.grupos)) g.ids = g.ids.filter(id => !OCULTAS.has(id)); });
 }
 async function getModel(id){
   if (cache[id]) return cache[id];
@@ -826,7 +848,7 @@ function pintaTira(it){
   const g = window.NG.grupos[kitEstado.grupo];
   $('kitPantallas').innerHTML = '';
   g.ids.forEach((pid, j) => {
-    const b = document.createElement('button'); b.className = 'scr' + (pid === kitEstado.pant ? ' on' : ''); b.setAttribute('aria-label', nomPeg(pid) || (g.nombre + ' ' + (j+1))); b.title = nomPeg(pid);
+    const b = document.createElement('button'); b.className = 'scr' + (pid === kitEstado.pant ? ' on' : ''); b.setAttribute('aria-label', nomPeg(pid) || (g.nombre + ' ' + (j+1))); b.title = nomPeg(pid); b.dataset.pid = pid;
     b.innerHTML = '<canvas></canvas>'; pinta(b.firstChild, window.NG.thumbs[pid], 128);
     b.onclick = () => { kitEstado.pant = pid; [...$('kitPantallas').children].forEach(x => x.classList.toggle('on', x === b)); ponPantalla(); vistaPantalla(); etiquetaPantalla(); };
     $('kitPantallas').appendChild(b);
@@ -835,7 +857,9 @@ function pintaTira(it){
   const on = $('kitPantallas').querySelector('.on'); if (on) requestAnimationFrame(() => { $('kitPantallas').scrollLeft = Math.max(0, on.offsetLeft - $('kitPantallas').offsetLeft - 8); });
 }
 function etiquetaPantalla(){
-  if ($('kitNombre')) $('kitNombre').textContent = kitEstado && kitEstado.pant ? nomPeg(kitEstado.pant) : '';
+  if ($('kitNombre')) { const pid = kitEstado && kitEstado.pant; $('kitNombre').textContent = pid ? nomPeg(pid) : '';
+    if (pid && AGOTADAS.has(pid)) $('kitNombre').insertAdjacentHTML('beforeend', '<span class="ago">Agotada</span>'); }
+  marcaAgotadas();
   const g = window.NG.grupos[kitEstado.grupo], j = g.ids.indexOf(kitEstado.pant);
   $('kitPLabel').textContent = (kitActual.etiquetaP || 'Pantallas') + ' · ' + g.nombre + (j >= 0 ? ' · ' + (j+1) + ' de ' + g.ids.length : ' · ' + g.ids.length);
 }
@@ -999,7 +1023,7 @@ let detalleActual = null, toastT = null;
 function toast(txt){ const t = $('toast'); t.textContent = txt; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
 $('vShare').onclick = async () => {
   const it = detalleActual; if (!it) return;
-  const url = location.href, title = it.nombre + ' · Garder3D';
+  const url = location.href, title = it.nombre + ' · Cartucho NFC';
   try {
     if (navigator.share) { await navigator.share({ title, text: 'Mira esto: ' + it.nombre, url }); return; }
   } catch(e) { if (e && e.name === 'AbortError') return; }
@@ -1094,7 +1118,7 @@ function pintaGaleria(){
   if (!lista.length) { g.innerHTML = '<div class="galvacio">No hay pegatinas que coincidan.</div>'; return; }
   for (const pid of lista) {
     const cons = consolaDe(pid), [abbr, cls] = CONS[cons];
-    const b = document.createElement('button'); b.className = 'peg'; b.title = nomPeg(pid);
+    const b = document.createElement('button'); b.className = 'peg' + (AGOTADAS.has(pid) ? ' agotada' : ''); b.title = nomPeg(pid) + (AGOTADAS.has(pid) ? ' (agotada)' : ''); b.dataset.pid = pid;
     b.innerHTML = `<div class="im"><canvas></canvas><span class="con ${cls}">${abbr}</span></div><b></b>`;
     b.querySelector('b').textContent = nomPeg(pid);
     const cv = b.querySelector('canvas'); requestAnimationFrame(() => pinta(cv, window.NG.thumbs[pid], 0, true));
@@ -1105,7 +1129,7 @@ function pintaGaleria(){
 
 /* ---------- tutorial «¿Cómo funciona el cartucho mágico?» ---------- */
 const JUEGOS = [
-  { nombre:'Gusapila', url:'https://gusapila-garder3d.netlify.app/', dom:'gusapila-garder3d.netlify.app', logo:'logo_garder3d', txt:'Apila las piezas del gusanito de colores' },
+  { nombre:'Gusapila', url:'https://gusapila-garder3d.netlify.app/', dom:'gusapila-garder3d.netlify.app', emo:'🐛', txt:'Apila las piezas del gusanito de colores' },
   { nombre:'Cepilla a Milo', url:'https://cepilla-a-milo.netlify.app/', dom:'cepilla-a-milo.netlify.app', emo:'🐶', txt:'Cepilla a Milo… si te atreves' },
 ];
 const T = { paso:0, sw:{ nfc:false, net:false }, leido:false, juego:null, hecho:[false,false,false] };

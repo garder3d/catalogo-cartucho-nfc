@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Pegatinas agotadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f2ea;--card:#fffdf9;--ink:#2b2433;--soft:#857a8d;--line:#ebe3d8;--g3d:#ff7a3d;--rojo:#d93b3b;--verde:#2f9e5b}
+  *{box-sizing:border-box;margin:0;min-width:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.45 'Fredoka',system-ui,sans-serif;padding-bottom:96px}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  header{padding:18px 16px 6px;max-width:900px;margin:0 auto}
+  header h1{font-size:1.35rem;font-weight:600;line-height:1.2}
+  header p{color:var(--soft);font-size:.92rem;margin-top:2px}
+  .card{background:var(--card);border-radius:20px;box-shadow:0 4px 16px rgba(43,36,51,.06);padding:14px 16px;margin:12px auto;max-width:900px;width:calc(100% - 24px)}
+  .card h2{font-size:1rem;font-weight:600;margin-bottom:6px}
+  .card p,.card li{font-size:.88rem;color:var(--soft)}
+  .card ol{padding-left:20px;margin:6px 0}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .fila input{flex:1 1 220px;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:16px}
+  .btn{min-height:44px;padding:10px 18px;border-radius:999px;background:var(--g3d);color:#fff;font-weight:600}
+  .btn.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .ok{color:var(--verde)!important;font-weight:500}
+  .error{color:var(--rojo)!important;font-weight:500}
+  #estado{font-size:.9rem}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:900px;margin:4px auto 0;padding:0 12px}
+  .tabs button{padding:8px 14px;border-radius:999px;background:var(--card);font-weight:500;font-size:.9rem;border:2px solid var(--line)}
+  .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tabs small{opacity:.7;margin-left:4px}
+  .buscar{max-width:900px;margin:10px auto 0;padding:0 12px}
+  .buscar input{width:100%;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;max-width:900px;margin:12px auto;padding:0 12px}
+  .peg{background:var(--card);border-radius:14px;padding:7px;text-align:left;border:3px solid transparent;display:flex;flex-direction:column;gap:5px;position:relative}
+  .peg .im{aspect-ratio:1;border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
+  .peg canvas{width:88%;height:88%}
+  .peg b{font-size:.74rem;font-weight:500;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .peg .con{position:absolute;top:4px;left:4px;font-size:.6rem;font-weight:600;color:#fff;background:var(--ink);padding:1px 6px;border-radius:99px;z-index:1}
+  .peg.agotada canvas{opacity:.35;filter:grayscale(1)}
+  .peg.agotada .im::after{content:"Agotada";position:absolute;left:-18px;right:-18px;top:50%;transform:translateY(-50%) rotate(-18deg);background:var(--rojo);color:#fff;font-size:.72rem;font-weight:600;text-align:center;padding:3px 0}
+  .peg.cambio{border-color:var(--g3d)}
+  .peg.cambio::before{content:"";position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;background:var(--g3d);border:2px solid var(--bg);z-index:2}
+  .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px max(10px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .barra span{font-size:.9rem;color:var(--soft);flex:1 1 160px;max-width:420px}
+  @media(max-width:520px){.barra span{flex-basis:100%;text-align:center}.barra .btn{flex:1}}
+  details summary{cursor:pointer;font-weight:600;font-size:.95rem}
+  .vacio{color:var(--soft);padding:20px 12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pegatinas agotadas</h1>
+  <p>Toca una pegatina para marcarla o desmarcarla como agotada y pulsa «Guardar». El catálogo público se actualiza en uno o dos minutos.</p>
+</header>
+
+<section class="card" id="acceso">
+  <details id="accesoDet">
+    <summary id="accesoTit">🔑 Acceso</summary>
+    <p style="margin-top:8px">Para guardar hace falta tu clave de GitHub (un «token»). Se guarda solo en este navegador, nunca en la página ni en el repositorio.</p>
+    <ol>
+      <li>En GitHub: <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+      <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>catalogo-cartucho-nfc</b>.</li>
+      <li>En <b>Permissions → Repository permissions → Contents</b> elige <b>Read and write</b>.</li>
+      <li>Genera el token, cópialo y pégalo aquí.</li>
+    </ol>
+    <div class="fila">
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Token de GitHub">
+      <button class="btn" id="guardaToken">Guardar en este móvil</button>
+      <button class="btn sec" id="olvidaToken">Olvidar</button>
+    </div>
+  </details>
+</section>
+
+<section class="card">
+  <div id="estado">Cargando…</div>
+</section>
+
+<div class="tabs" id="tabs"></div>
+<div class="buscar"><input id="buscar" type="search" placeholder="Buscar pegatina…" aria-label="Buscar pegatina"></div>
+<div class="grid" id="grid"></div>
+
+<div class="barra">
+  <span id="resumen">Sin cambios</span>
+  <button class="btn sec" id="deshacer" disabled>Deshacer</button>
+  <button class="btn" id="guardar" disabled>Guardar</button>
+</div>
+
+<script src="pegatinas.js"></script>
+<script>
+{
+  const REPO = { owner:'garder3d', repo:'catalogo-cartucho-nfc', branch:'main', path:'agotadas.json' };
+  const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/${REPO.path}`;
+  const $ = id => document.getElementById(id);
+  const OCULTAS = new Set(window.OCULTAS || []);
+  const NOMBRES = Object.fromEntries(Object.entries(window.PEGATINAS || {}).filter(([pid]) => !OCULTAS.has(pid)));
+  const CONS = [['gbc','GBC','Game Boy Color',/^ngbc/],['gba','GBA','Game Boy Advance',/^ngba/],['ds','DS','Nintendo DS',/^nds/]];
+  const consDe = pid => CONS.find(c => c[3].test(pid));
+  const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const ls = { get:k => { try { return localStorage.getItem(k); } catch(e) { return null; } },
+               set:(k,v) => { try { localStorage.setItem(k, v); } catch(e) {} },
+               del:k => { try { localStorage.removeItem(k); } catch(e) {} } };
+
+  let guardadas = new Set(), marcadas = new Set(), sha = null, tab = null, guardando = false;
+  const token = () => ls.get('g3d_token') || '';
+
+  function estado(txt, cls){ const e = $('estado'); e.textContent = txt; e.className = cls || ''; }
+  function pintaAcceso(){
+    const t = token();
+    $('accesoTit').textContent = t ? '🔑 Acceso: token guardado en este móvil ✓' : '🔑 Acceso: falta tu token de GitHub';
+    $('accesoDet').open = !t;
+  }
+
+  function cambios(){ const c = []; for (const p of Object.keys(NOMBRES)) if (guardadas.has(p) !== marcadas.has(p)) c.push(p); return c; }
+  function pintaBarra(){
+    const c = cambios().length;
+    $('resumen').textContent = (c ? c + (c === 1 ? ' cambio sin guardar' : ' cambios sin guardar') : 'Sin cambios') + ' · ' + marcadas.size + ' agotadas';
+    $('guardar').disabled = !c || guardando; $('deshacer').disabled = !c || guardando;
+  }
+  function pintaTabs(){
+    const t = $('tabs'); t.innerHTML = '';
+    const total = k => Object.keys(NOMBRES).filter(p => !k || consDe(p)[0] === k);
+    for (const [k, txt] of [[null,'Todas'], ['gbc','GBC'], ['gba','GBA'], ['ds','DS'], ['ago','Agotadas']]) {
+      const b = document.createElement('button'); b.className = tab === k ? 'on' : '';
+      const n = k === 'ago' ? marcadas.size : total(k).length;
+      b.innerHTML = txt + '<small>' + n + '</small>'; b.onclick = () => { tab = k; pintaTabs(); pintaGrid(); }; t.appendChild(b);
+    }
+  }
+  function pinta(cv, src){
+    if (!src) return; const im = new Image();
+    im.onload = () => { const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth * dpr || 160, H = cv.clientHeight * dpr || 160;
+      cv.width = W; cv.height = H; const k = Math.min(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
+      cv.getContext('2d').drawImage(im, (W - w) / 2, (H - h) / 2, w, h); };
+    im.src = src;
+  }
+  function pintaGrid(){
+    const q = norm($('buscar').value.trim()), g = $('grid'); g.innerHTML = '';
+    const lista = Object.keys(NOMBRES).filter(p => (tab === 'ago' ? marcadas.has(p) : !tab || consDe(p)[0] === tab) && (!q || norm(NOMBRES[p].join(' ')).includes(q)));
+    if (!lista.length) { g.innerHTML = '<div class="vacio">No hay pegatinas aquí.</div>'; return; }
+    for (const pid of lista) {
+      const b = document.createElement('button'); const ago = marcadas.has(pid);
+      b.className = 'peg' + (ago ? ' agotada' : '') + (guardadas.has(pid) !== ago ? ' cambio' : '');
+      b.setAttribute('aria-pressed', ago); b.title = NOMBRES[pid][0];
+      b.innerHTML = '<div class="im"><span class="con"></span><canvas></canvas></div><b></b>';
+      b.querySelector('.con').textContent = consDe(pid)[1]; b.querySelector('b').textContent = NOMBRES[pid][0];
+      b.onclick = () => { if (guardando) return; marcadas.has(pid) ? marcadas.delete(pid) : marcadas.add(pid);
+        const a = marcadas.has(pid); b.classList.toggle('agotada', a); b.classList.toggle('cambio', guardadas.has(pid) !== a); b.setAttribute('aria-pressed', a);
+        pintaBarra(); pintaTabs(); };
+      g.appendChild(b);
+      requestAnimationFrame(() => pinta(b.querySelector('canvas'), ((window.NG && window.NG.thumbs) || {})[pid]));
+    }
+  }
+
+  async function lee(){
+    estado('Cargando la lista de agotadas…');
+    const t = token();
+    try {
+      if (t) {
+        const r = await fetch(API + '?ref=' + REPO.branch + '&v=' + Date.now(), { headers:{ Authorization:'Bearer ' + t, Accept:'application/vnd.github+json' }, cache:'no-store' });
+        if (r.status === 404) { sha = null; guardadas = new Set(); }
+        else if (r.status === 401 || r.status === 403) throw new Error('token');
+        else if (!r.ok) throw new Error('http ' + r.status);
+        else { const d = await r.json(); sha = d.sha; const j = JSON.parse(atob(d.content.replace(/\n/g, ''))); guardadas = new Set(j.agotadas || []); }
+      } else {
+        const r = await fetch('agotadas.json?v=' + Date.now(), { cache:'no-store' });
+        guardadas = new Set(r.ok ? ((await r.json()).agotadas || []) : []);
+      }
+      marcadas = new Set(guardadas);
+      estado(t ? 'Lista cargada. Marca o desmarca y pulsa «Guardar».' : 'Lista cargada. Para guardar cambios, añade tu token en «Acceso».', t ? 'ok' : '');
+    } catch(e) {
+      estado(e.message === 'token' ? 'El token no es válido o no tiene permiso. Revísalo en «Acceso».' : 'No se pudo cargar la lista. Comprueba la conexión y recarga.', 'error');
+      if (e.message === 'token') $('accesoDet').open = true;
+    }
+    pintaTabs(); pintaGrid(); pintaBarra();
+  }
+
+  async function guarda(){
+    const t = token(); if (!t) { $('accesoDet').open = true; estado('Primero guarda tu token en «Acceso».', 'error'); return; }
+    guardando = true; pintaBarra(); estado('Guardando…');
+    const lista = Object.keys(NOMBRES).filter(p => marcadas.has(p));
+    const cuerpo = { agotadas: lista, actualizado: new Date().toISOString() };
+    const n = cambios().length;
+    try {
+      const r = await fetch(API, { method:'PUT', headers:{ Authorization:'Bearer ' + t, Accept:'application/vnd.github+json', 'Content-Type':'application/json' },
+        body: JSON.stringify({ message:'Agotadas: ' + lista.length + ' pegatinas', content: btoa(JSON.stringify(cuerpo, null, 2) + '\n'), branch: REPO.branch, ...(sha ? { sha } : {}) }) });
+      if (r.status === 409 || r.status === 422) { guardando = false; await lee(); estado('La lista había cambiado desde otro sitio. La he recargado: revisa y vuelve a guardar.', 'error'); return; }
+      if (r.status === 401 || r.status === 403) throw new Error('token');
+      if (!r.ok) throw new Error('http ' + r.status);
+      const d = await r.json(); sha = d.content.sha; guardadas = new Set(marcadas);
+      estado('✓ Guardado (' + n + (n === 1 ? ' cambio' : ' cambios') + '). El catálogo lo mostrará en uno o dos minutos.', 'ok');
+    } catch(e) {
+      estado(e.message === 'token' ? 'El token no es válido o no tiene permiso de escritura. Revísalo en «Acceso».' : 'No se pudo guardar. Comprueba la conexión e inténtalo otra vez.', 'error');
+    }
+    guardando = false; pintaGrid(); pintaBarra();
+  }
+
+  $('guardaToken').onclick = () => { const v = $('token').value.trim(); if (!v) return; ls.set('g3d_token', v); $('token').value = ''; pintaAcceso(); lee(); };
+  $('olvidaToken').onclick = () => { ls.del('g3d_token'); $('token').value = ''; pintaAcceso(); estado('Token olvidado en este móvil.'); };
+  $('guardar').onclick = guarda;
+  $('deshacer').onclick = () => { marcadas = new Set(guardadas); pintaTabs(); pintaGrid(); pintaBarra(); };
+  $('buscar').addEventListener('input', pintaGrid);
+  addEventListener('beforeunload', e => { if (cambios().length) { e.preventDefault(); e.returnValue = ''; } });
+
+  pintaAcceso();
+  window.NG = window.NG || {};
+  const s = document.createElement('script'); s.src = 'cartuchos-datos.js';
+  s.onload = () => { pintaGrid(); }; document.head.appendChild(s);
+  lee();
+}
+</script>
+</body>
+</html>
