@@ -283,6 +283,45 @@
     .tuto .tbotones{margin-top:12px}.tuto .tbtn{padding:10px 16px;font-size:.92rem}}
   @media (prefers-reduced-motion:reduce){.tcart.flota,.tnoti.on,.tfila.pide,.tescena.leyendo .tondas span{animation:none}}
 
+
+  /* ---------- versión tablet (APK sin internet) ---------- */
+  html.app #vShare, html.app #fsBtn{display:none!important}
+  .velo{position:fixed;inset:0;z-index:59;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s ease}
+  .velo.on{opacity:1}
+  .escaparate{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:rgba(43,36,51,.84);color:#fff;
+    padding:12px 22px;border-radius:999px;font:600 1rem Fredoka,system-ui,sans-serif;pointer-events:none;animation:latido 2.4s ease-in-out infinite;white-space:nowrap}
+  @keyframes latido{0%,100%{opacity:.75}50%{opacity:1}}
+  .adm{position:fixed;inset:0;z-index:200;background:rgba(43,36,51,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .adm[hidden]{display:none}
+  .adm-box{background:var(--card);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:min(100%,920px);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
+  .pin-box{width:min(100%,340px);padding:22px 20px;text-align:center}
+  .pin-box h3{font-size:1.2rem;font-weight:600}
+  .pin-box p{color:var(--soft);font-size:.9rem;margin-top:4px;min-height:1.3em}
+  .pin-box p.mal{color:#d93b3b;font-weight:500}
+  .pin-dots{display:flex;gap:14px;justify-content:center;margin:16px 0 18px}
+  .pin-dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);display:block}
+  .pin-dots i.on{background:var(--ink)}
+  .pin-dots.shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pin-pad button{height:58px;border-radius:16px;background:var(--bg);font-size:1.4rem;font-weight:600}
+  .pin-pad button:active{background:var(--line)}
+  .pin-pad .x{font-size:1rem;color:var(--soft)}
+  .adm-head{padding:16px 18px 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .adm-head h3{font-size:1.2rem;font-weight:600;flex:1}
+  .adm-head small{color:var(--soft);font-size:.85rem}
+  .adm-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 8px}
+  .adm-tabs button{padding:7px 13px;border-radius:999px;background:var(--bg);font-weight:500;font-size:.88rem;border:2px solid var(--line)}
+  .adm-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .adm-grid{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:9px;padding:6px 18px 14px;flex:1}
+  .adm-grid .peg{box-shadow:none;border:3px solid transparent}
+  .adm-grid .peg.cambio{border-color:var(--g3d)}
+  .adm-foot{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);align-items:center}
+  .adm-foot .esp{flex:1}
+  .adm-btn{min-height:44px;padding:10px 18px;border-radius:999px;background:var(--g3d);color:#fff;font-weight:600;font-size:.95rem}
+  .adm-btn.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+  .adm-btn:disabled{opacity:.6;cursor:default}
+  .adm-btn.peligro{background:var(--bg);color:#d93b3b;border:2px solid #f0c4c4}
 </style>
 <script src="pegatinas.js"></script>
 <script src="assets.js"></script>
@@ -294,6 +333,7 @@
 </script>
 </head>
 <body>
+<script>if (window.MODO_APP) document.documentElement.classList.add('app');</script>
 
 <!-- ============ MENÚ INICIAL ============ -->
 <section class="view" id="home">
@@ -330,6 +370,26 @@
 <!-- ============ LISTADOS ============ -->
 <div class="aviso3d" id="aviso3d" role="status" hidden><span class="ic">✨</span><p><b>Vista previa simplificada</b>Los modelos 3D de la web tienen menos detalle para que carguen rápido en cualquier móvil. Las piezas impresas se ven mucho mejor en persona.</p><button id="aviso3dX" aria-label="Cerrar aviso">×</button></div>
 <div class="toast" id="toast" hidden></div>
+<div class="velo" id="velo"></div>
+<div class="escaparate" id="escaparate" hidden>👆 Toca la pantalla para explorar</div>
+<div class="adm" id="pinDlg" hidden><div class="adm-box pin-box" role="dialog" aria-modal="true" aria-labelledby="pinTit">
+  <h3 id="pinTit">Modo tienda</h3><p id="pinMsg">Introduce el PIN</p>
+  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="pin-pad" id="pinPad"></div>
+</div></div>
+<div class="adm" id="admDlg" hidden><div class="adm-box" role="dialog" aria-modal="true" aria-labelledby="admTit">
+  <div class="adm-head"><h3 id="admTit">Pegatinas agotadas</h3><small id="admRes"></small></div>
+  <div class="adm-tabs" id="admTabs"></div>
+  <div class="adm-grid" id="admGrid"></div>
+  <div class="adm-foot">
+    <button class="adm-btn sec" id="admFijar">📌 Fijar la app</button>
+    <button class="adm-btn sec" id="admPin">Cambiar PIN</button>
+    <button class="adm-btn peligro" id="admSalir">Salir de la app</button>
+    <span class="esp"></span>
+    <button class="adm-btn sec" id="admCancel">Cancelar</button>
+    <button class="adm-btn" id="admOk">Guardar</button>
+  </div>
+</div></div>
 <div class="ruleta" id="ruleta" hidden><div class="rcard"><canvas id="rCanvas"></canvas><b id="rNombre"></b><small id="rSec"></small></div></div>
 <section class="view" id="lista">
   <div class="bar"><button class="back" data-go="" hidden>‹</button><h2 id="listaTitulo"></h2><canvas id="listaLogo"></canvas></div>
@@ -454,11 +514,18 @@ function marcaAgotadas(){
   document.querySelectorAll('.scr[data-pid]').forEach(e => { const a = AGOTADAS.has(e.dataset.pid); e.classList.toggle('agotada', a);
     e.setAttribute('aria-label', nomPeg(e.dataset.pid) + (a ? ' (agotada)' : '')); });
 }
-fetch('agotadas.json?v=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
-  if (!d || !Array.isArray(d.agotadas)) return;
-  AGOTADAS = new Set(d.agotadas);
+const AGO_LOCAL = 'nfc_agotadas';   // versión tablet: la lista se guarda en la propia tablet (sin internet)
+function aplicaAgotadas(lista){
+  AGOTADAS = new Set(lista);
   if (typeof pintaGaleria === 'function') pintaGaleria();
   if (typeof kitEstado !== 'undefined' && kitEstado && $('kitNombre')) etiquetaPantalla(); else marcaAgotadas();
+}
+const leeLocal = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const guardaLocal = (k, v) => { try { localStorage.setItem(k, v); return true; } catch(e) { return false; } };
+const agoTablet = window.MODO_APP ? leeLocal(AGO_LOCAL) : null;
+if (agoTablet) { try { const l = JSON.parse(agoTablet); setTimeout(() => aplicaAgotadas(l), 0); } catch(e) {} }
+else fetch('agotadas.json?v=' + Date.now(), { cache:'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (d && Array.isArray(d.agotadas)) aplicaAgotadas(d.agotadas);
 }).catch(() => {});
 const PEGATINAS = Object.fromEntries(Object.entries(window.PEGATINAS || {}).filter(([pid]) => !OCULTAS.has(pid)));
 const consolaDe = pid => /^ngbc/.test(pid) ? 'game-boy-color' : /^ngba/.test(pid) ? 'game-boy-advance' : 'nintendo-ds';
@@ -734,7 +801,7 @@ function animaTeclas(){
 function init3D(){
   if (renderer) return;
   renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(window.MODO_APP ? 1 : Math.min(devicePixelRatio, 2));   // en la tablet, 1:1 para que vaya fluido
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   $('stage').prepend(renderer.domElement);
@@ -767,11 +834,14 @@ function init3D(){
     controls.update();
     const dist = camera.position.distanceTo(controls.target), nr = Math.max(0.05, dist * 0.02);   // plano cercano según la distancia: evita parpadeos en calcas finas
     if (Math.abs(nr - camera.near) > nr * 0.1) { camera.near = nr; camera.far = Math.max(5000, dist * 50); camera.updateProjectionMatrix(); }
+    { const st = $('stage'); if (st.clientWidth !== tamW || st.clientHeight !== tamH) resize(); }   // tamaño real del visor en cada fotograma
     renderer.render(scene, camera);
   });
 }
+let tamW = 0, tamH = 0;
 function resize(){
   const st = $('stage'), w = st.clientWidth, h = st.clientHeight; if (!w || !h) return;
+  tamW = w; tamH = h;
   renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
 }
 function loadScript(src){
@@ -1176,8 +1246,8 @@ function tSel(n, ver){
   if (n === 0) { const b = boton('Siguiente ›', () => tSel(1, true)); b.id = 'tSig0'; b.disabled = !(T.sw.nfc && T.sw.net); }
   if (n === 1) { boton('📲 Acercar el cartucho', tAcerca); const b = boton('Siguiente ›', () => tSel(2, true), true); b.id = 'tSig1'; b.disabled = !T.leido; }
   if (n === 2) {
-    const a = document.createElement('a'); a.className = 'tbtn'; a.href = T.juego.url; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = '▶ Probar el ejemplo: ' + T.juego.nombre + ' ↗'; bb.appendChild(a);
+    if (!window.MODO_APP) { const a = document.createElement('a'); a.className = 'tbtn'; a.href = T.juego.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = '▶ Probar el ejemplo: ' + T.juego.nombre + ' ↗'; bb.appendChild(a); }
     boton('↺ Ver otra vez', () => { T.sw = { nfc:false, net:false }; T.hecho = [false,false,false]; tSel(0, true); }, true);
     T.hecho[2] = true;
   }
@@ -1216,6 +1286,137 @@ function tNavega(){
 const relojT = () => { const d = new Date(); $('tHora').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 relojT(); setInterval(relojT, 30000);
 tSel(0);
+
+
+/* ================= SOLO TABLET (APK) ================= */
+if (window.MODO_APP) {
+  const datos = () => datosCargados['cartuchos-datos.js'] ? Promise.resolve()
+    : loadScript('cartuchos-datos.js').then(() => datosCargados['cartuchos-datos.js'] = true);
+  let panelAbierto = false;
+
+  /* ---- modo escaparate: tras 30 s sin tocar, cartucho y pegatina al azar cada 8 s ---- */
+  const ESPERA = 30000, CADA = 8000; let tIdle = null, tPaso = null, tFundido = null, activo = false;
+  const siguiente = async () => {
+    try { await datos(); } catch(e) {}
+    if (!activo) return;
+    const items = SECCIONES['cartucho-nfc'].items, NG = window.NG || {};
+    const al = a => a[Math.floor(Math.random() * a.length)];
+    let it = al(items);
+    if (items.length > 1 && location.hash === '#cartucho-nfc--' + it.id) it = items[(items.indexOf(it) + 1) % items.length];
+    const ids = it.grupos.flatMap(g => (NG.grupos && NG.grupos[g] ? NG.grupos[g].ids : [])), libres = ids.filter(p => !AGOTADAS.has(p));
+    const pid = al(libres.length ? libres : ids);
+    // fundido suave: se tapa con el color de fondo, cambia de cartucho y pegatina y vuelve a aparecer
+    const velo = $('velo'); velo.classList.add('on');
+    tFundido = setTimeout(() => {
+      if (!activo) return velo.classList.remove('on');
+      if (pid) kitPend[it.id] = pid;
+      const hh = '#cartucho-nfc--' + it.id;
+      if (location.hash === hh) route(); else location.replace(hh);
+      tFundido = setTimeout(() => velo.classList.remove('on'), 60);   // en total, medio segundo de transición
+    }, 250);
+    tPaso = setTimeout(siguiente, CADA);
+  };
+  const empieza = () => { if (panelAbierto) return reinicia(); activo = true; $('escaparate').hidden = false; siguiente(); };
+  const reinicia = () => {
+    if (activo) { activo = false; clearTimeout(tPaso); clearTimeout(tFundido); $('velo').classList.remove('on'); $('escaparate').hidden = true; }
+    clearTimeout(tIdle); tIdle = setTimeout(empieza, ESPERA);
+  };
+  ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, reinicia, { capture:true, passive:true }));
+  reinicia();
+
+  /* ---- acceso secreto: 5 toques seguidos en el título de arriba + PIN ---- */
+  const PIN_KEY = 'nfc_pin', PIN_INICIAL = '1234';
+  const pinActual = () => leeLocal(PIN_KEY) || PIN_INICIAL;
+  let toques = 0, tToques = null;
+  ['listaTitulo', 'visorSeccion'].forEach(id => $(id).addEventListener('click', () => {
+    toques++; clearTimeout(tToques); tToques = setTimeout(() => toques = 0, 2500);
+    if (toques >= 5) { toques = 0; pidePin(); }
+  }));
+  let pinModo = 'entrar', pinNuevo = '', pinTec = '';
+  const pinPinta = () => [...$('pinDots').children].forEach((d, i) => d.classList.toggle('on', i < pinTec.length));
+  const pinMsg = (t, mal) => { $('pinMsg').textContent = t; $('pinMsg').className = mal ? 'mal' : ''; };
+  function pidePin(modo){
+    pinModo = modo || 'entrar'; pinTec = ''; pinNuevo = ''; pinPinta(); panelAbierto = true; reinicia();
+    $('pinTit').textContent = pinModo === 'entrar' ? 'Modo tienda' : 'Nuevo PIN';
+    pinMsg(pinModo === 'entrar' ? 'Introduce el PIN' : 'Escribe el PIN nuevo (4 cifras)');
+    $('pinDlg').hidden = false;
+  }
+  const pinCierra = () => { $('pinDlg').hidden = true; panelAbierto = !$('admDlg').hidden; };
+  const pinFallo = t => { pinMsg(t, true); $('pinDots').classList.remove('shake'); void $('pinDots').offsetWidth; $('pinDots').classList.add('shake'); pinTec = ''; setTimeout(pinPinta, 200); };
+  function pinListo(){
+    if (pinModo === 'entrar') {
+      if (pinTec !== pinActual()) return pinFallo('PIN incorrecto');
+      if (!leeLocal(PIN_KEY)) { pinModo = 'nuevo'; pinTec = ''; pinPinta(); $('pinTit').textContent = 'Elige tu PIN';
+        return pinMsg('Primera vez: cambia el PIN 1234 por uno tuyo'); }
+      pinCierra(); return abrePanel();
+    }
+    if (pinModo === 'nuevo') { pinNuevo = pinTec; pinModo = 'repite'; pinTec = ''; pinPinta(); return pinMsg('Repite el PIN nuevo'); }
+    if (pinModo === 'repite') {
+      if (pinTec !== pinNuevo) { pinModo = 'nuevo'; pinNuevo = ''; return pinFallo('No coinciden. Escribe el PIN nuevo otra vez'); }
+      if (pinTec === PIN_INICIAL) { pinModo = 'nuevo'; pinNuevo = ''; return pinFallo('Elige un PIN distinto de 1234'); }
+      guardaLocal(PIN_KEY, pinTec); pinCierra(); toast('PIN guardado'); if ($('admDlg').hidden) abrePanel();
+    }
+  }
+  ['1','2','3','4','5','6','7','8','9','x','0','⌫'].forEach(k => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = k === 'x' ? 'Cerrar' : k; if (k === 'x' || k === '⌫') b.className = 'x';
+    b.onclick = () => {
+      if (k === 'x') return pinCierra();
+      if (k === '⌫') { pinTec = pinTec.slice(0, -1); return pinPinta(); }
+      if (pinTec.length >= 4) return;
+      pinTec += k; pinPinta(); if (pinTec.length === 4) setTimeout(pinListo, 120);
+    };
+    $('pinPad').appendChild(b);
+  });
+
+  /* ---- panel de agotadas (se guarda en la tablet) ---- */
+  let marcadas = new Set(), admTab = null;
+  const CONS = [['game-boy-color','GBC'],['game-boy-advance','GBA'],['nintendo-ds','DS']];
+  async function abrePanel(){
+    panelAbierto = true; reinicia(); marcadas = new Set(AGOTADAS); admTab = null;
+    $('admDlg').hidden = false; $('admGrid').innerHTML = '<div class="galcarga">Cargando pegatinas…</div>'; estadoFijar();
+    try { await datos(); } catch(e) {}
+    pintaPanel();
+  }
+  const cierraPanel = () => { $('admDlg').hidden = true; panelAbierto = false; reinicia(); };
+  function pintaPanel(){
+    const todos = Object.keys(PEGATINAS), cambios = todos.filter(p => marcadas.has(p) !== AGOTADAS.has(p)).length;
+    $('admRes').textContent = marcadas.size + (marcadas.size === 1 ? ' agotada' : ' agotadas') + (cambios ? ' · ' + cambios + ' sin guardar' : '');
+    const t = $('admTabs'); t.innerHTML = '';
+    for (const [k, txt] of [[null,'Todas'], ...CONS, ['ago','Agotadas']]) {
+      const b = document.createElement('button'); b.className = admTab === k ? 'on' : ''; b.textContent = txt;
+      b.onclick = () => { admTab = k; pintaPanel(); }; t.appendChild(b);
+    }
+    const g = $('admGrid'); g.innerHTML = '';
+    const lista = todos.filter(p => admTab === 'ago' ? marcadas.has(p) : !admTab || consolaDe(p) === admTab);
+    if (!lista.length) { g.innerHTML = '<div class="galvacio">No hay pegatinas aquí.</div>'; return; }
+    for (const pid of lista) {
+      const ago = marcadas.has(pid), b = document.createElement('button');
+      b.className = 'peg' + (ago ? ' agotada' : '') + (ago !== AGOTADAS.has(pid) ? ' cambio' : '');
+      b.innerHTML = `<div class="im"><canvas></canvas><span class="con ${CONS.find(c => c[0] === consolaDe(pid))[1].toLowerCase()}">${CONS.find(c => c[0] === consolaDe(pid))[1]}</span></div><b></b>`;
+      b.querySelector('b').textContent = nomPeg(pid);
+      const cv = b.querySelector('canvas'); requestAnimationFrame(() => pinta(cv, ((window.NG && window.NG.thumbs) || {})[pid], 0, true));
+      b.onclick = () => { marcadas.has(pid) ? marcadas.delete(pid) : marcadas.add(pid); pintaPanel(); };
+      g.appendChild(b);
+    }
+  }
+  $('admCancel').onclick = cierraPanel;
+  $('admOk').onclick = () => {
+    const lista = Object.keys(PEGATINAS).filter(p => marcadas.has(p));
+    if (!guardaLocal(AGO_LOCAL, JSON.stringify(lista))) return toast('No se pudo guardar');
+    aplicaAgotadas(lista); cierraPanel(); toast('Agotadas guardadas');
+  };
+  $('admPin').onclick = () => pidePin('nuevo');
+  function estadoFijar(){
+    const f = !!(window.Android && Android.fijada && Android.fijada());
+    $('admFijar').textContent = f ? '📌 App fijada ✓' : '📌 Fijar la app'; $('admFijar').disabled = f;
+  }
+  $('admFijar').onclick = () => {
+    if (!(window.Android && Android.fijar)) return toast('Solo funciona en la tablet');
+    Android.fijar(); cierraPanel(); toast('Confirma en la pantalla para fijar la app');
+  };
+  $('admSalir').onclick = () => { if (window.Android && Android.salir) Android.salir(); else toast('Solo funciona en la tablet'); };
+}
 
 /* ---------- rutas por #hash ---------- */
 function route(){
